@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lukoo Mwinda Franck - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-roboto { font-family: 'Roboto', sans-serif; }
+        .font-lato { font-family: 'Lato', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-opensans { font-family: 'Open Sans', sans-serif; }
+        
+        .animate-fade-in { animation: fadeIn 0.8s ease-in-out; }
+        .animate-slide-up { animation: slideUp 0.6s ease-out; }
+        .animate-bounce-gentle { animation: bounceGentle 2s infinite; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounceGentle {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-modal {
+            backdrop-filter: blur(10px);
+        }
+        
+        .gradient-bg-aegean {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 25%, #4682b4 50%, #87ceeb 75%, #b0e0e6 100%);
+        }
+        
+        .skill-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            transition: width 2s ease-in-out;
+        }
+
+        .menu-hamburger span:nth-child(1).active {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-hamburger span:nth-child(2).active {
+            opacity: 0;
+        }
+        
+        .menu-hamburger span:nth-child(3).active {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'roboto': ['Roboto', 'sans-serif'],
+                        'lato': ['Lato', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'opensans': ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-opensans bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/20a64b5552dfe9ecfe4ad96c3f8d1063181d56da8b31ede777e54cc057a3188e?w=1024&h=1024" alt="FmTech Logo" class="w-8 h-8">
+                    <div class="font-montserrat font-bold text-xl text-blue-600 dark:text-blue-400">
+                        FmTech
+                    </div>
+                </div>
+                
+                <!-- Menu hamburger -->
+                <div class="relative">
+                    <button id="menu-toggle" class="menu-hamburger flex flex-col space-y-1 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="w-6 h-0.5 bg-gray-600 dark:bg-gray-300 transition-all duration-300"></span>
+                        <span class="w-6 h-0.5 bg-gray-600 dark:bg-gray-300 transition-all duration-300"></span>
+                        <span class="w-6 h-0.5 bg-gray-600 dark:bg-gray-300 transition-all duration-300"></span>
+                    </button>
+                    
+                    <!-- Menu déroulant -->
+                    <div id="mobile-menu" class="absolute right-0 top-12 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 min-w-48 hidden">
+                        <div class="py-2">
+                            <a href="#accueil" class="menu-item block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fas fa-home mr-3"></i>Accueil
+                            </a>
+                            <a href="#apropos" class="menu-item block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fas fa-user mr-3"></i>À propos
+                            </a>
+                            <a href="#competences" class="menu-item block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fas fa-cogs mr-3"></i>Compétences
+                            </a>
+                            <a href="#projets" class="menu-item block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fas fa-project-diagram mr-3"></i>Projets
+                            </a>
+                            <a href="#contact" class="menu-item block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fas fa-envelope mr-3"></i>Contact
+                            </a>
+                            <hr class="my-2 border-gray-200 dark:border-gray-600">
+                            <button onclick="openContactModal()" class="w-full text-left px-4 py-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-comments mr-3"></i>Me contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Accueil -->
+    <section id="accueil" class="min-h-screen gradient-bg-aegean flex items-center justify-center pt-20">
+        <div class="max-w-4xl mx-auto px-4 text-center text-white animate-fade-in">
+            <!-- Photo de profil -->
+            <div class="mb-8 animate-bounce-gentle">
+                <div class="relative">
+                    <div id="profileImageContainer" class="w-40 h-40 mx-auto bg-white/20 rounded-full flex items-center justify-center border-4 border-white/40 shadow-2xl overflow-hidden">
+                        <img id="profileImage" src="https://pfst.cf2.poecdn.net/base/image/b35d886220e27d70ff9fec8db018afc36e92b2b3292f3111a6f99e966c4dcd17?w=864&h=1184" alt="Lukoo Mwinda Franck" class="w-full h-full object-cover">
+                        <i id="profilePlaceholder" class="fas fa-user text-6xl text-white/80 hidden"></i>
+                    </div>
+                    <button onclick="openPhotoModal()" class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-white/20 backdrop-blur-md hover:bg-white/30 text-white p-2 rounded-full shadow-lg transition-all border border-white/30">
+                        <i class="fas fa-camera text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <h1 class="font-montserrat font-bold text-4xl md:text-6xl mb-6 text-white drop-shadow-lg">
+                Lukoo Mwinda Franck
+            </h1>
+            <h2 class="font-roboto text-xl md:text-2xl mb-8 text-blue-100">
+                Administrateur Réseau et Système
+            </h2>
+            <p class="font-lato text-lg md:text-xl mb-10 max-w-3xl mx-auto leading-relaxed text-blue-50">
+                Passionné par les nouvelles technologies. Mon objectif est d'optimiser les infrastructures informatiques pour améliorer l'efficacité et la sécurité.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#apropos" class="bg-white/20 backdrop-blur-md text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/30 transition-all border border-white/30 shadow-lg">
+                    Découvrir mon profil
+                </a>
+                <button onclick="openContactModal()" class="border-2 border-white/60 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/20 hover:backdrop-blur-md transition-all shadow-lg">
+                    <i class="fas fa-phone mr-2"></i>Me contacter
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-center mb-16 animate-slide-up">
+                À propos de moi
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <h3 class="font-montserrat font-semibold text-2xl mb-6 text-teal-700 dark:text-teal-400">
+                        <i class="fas fa-user-circle mr-3"></i>Information personnelle
+                    </h3>
+                    <div class="space-y-4 font-lato text-base leading-relaxed">
+                        <p><i class="fas fa-id-card text-teal-600 mr-3"></i><strong>Nom et Post-Nom :</strong> Lukoo Mwinda Franck</p>
+                        <p><i class="fas fa-birthday-cake text-teal-600 mr-3"></i><strong>Date et lieu de naissance :</strong> Goma, le 11 Mai, 2003</p>
+                        <p><i class="fas fa-flag text-teal-600 mr-3"></i><strong>Nationalité :</strong> Congolaise</p>
+                        <p><i class="fas fa-briefcase text-teal-600 mr-3"></i><strong>Profession :</strong> Administrateur réseau et système</p>
+                    </div>
+                </div>
+                
+                <div class="animate-slide-up">
+                    <h3 class="font-montserrat font-semibold text-2xl mb-6 text-cyan-600 dark:text-cyan-400">
+                        <i class="fas fa-target mr-3"></i>Ma Mission
+                    </h3>
+                    <p class="font-lato text-base leading-relaxed">
+                        Je suis un professionnel de l'informatique avec une expérience dans la gestion et l'optimisation de réseaux et de systèmes. J'ai une passion pour les nouvelles technologies et je recherche constamment des moyens d'intégrer des solutions innovantes dans mon travail.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences" class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-center mb-16">
+                Compétences Techniques
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="animate-slide-up">
+                   
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Administration de systèmes Windows</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Gestion complète des serveurs Windows, Active Directory, et politiques de groupe pour assurer la sécurité et la performance des environnements d'entreprise.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Gestion de réseaux (LAN/WAN, VPN)</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Configuration et maintenance d'infrastructures réseau complexes avec mise en place de connexions sécurisées pour le télétravail et l'interconnexion de sites distants.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Déploiement des réseaux sans fils</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Installation et optimisation de solutions WiFi d'entreprise avec gestion de la couverture, de la bande passante et des politiques d'accès sécurisées.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Sécurité des systèmes d'information</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Mise en place de firewalls, systèmes de détection d'intrusion, et politiques de sécurité pour protéger les données critiques de l'entreprise.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Virtualisation (VMware, Hyper-V)</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Déploiement et gestion d'environnements virtualisés pour optimiser l'utilisation des ressources et faciliter la gestion des infrastructures IT.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Surveillance et diagnostic des réseaux</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Utilisation d'outils de monitoring avancés pour détecter proactivement les problèmes et optimiser les performances du réseau en temps réel.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg md:col-span-2">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2">Intelligence artificielle et automatisation</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Implémentation de solutions IA pour automatiser les tâches administratives, améliorer la maintenance prédictive et optimiser les processus informatiques.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technologies -->
+            <div class="text-center mt-16">
+                <h3 class="font-montserrat font-semibold text-2xl mb-8 text-blue-600 dark:text-blue-400">
+                    <i class="fas fa-tools mr-3"></i>Technologies
+                </h3>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fab fa-cisco text-blue-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">Cisco</span>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-red-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fas fa-network-wired text-red-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">Mikrotik</span>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-orange-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fas fa-server text-orange-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">Huawei</span>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-green-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fas fa-ethernet text-green-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">Juniper</span>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-purple-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fab fa-windows text-purple-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">Windows</span>
+                    </div>
+                    <div class="tech-icon text-center">
+                        <div class="w-16 h-16 bg-indigo-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-2">
+                            <i class="fas fa-cloud text-indigo-600 text-2xl"></i>
+                        </div>
+                        <span class="font-medium">VMware</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projets" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-center mb-16">
+                Projets et Réalisations
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-blue-600 dark:text-blue-400 text-3xl mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Réseau d'entreprise</h3>
+                    <p class="font-lato text-sm leading-relaxed">Conception et déploiement d'un réseau d'entreprise, incluant le matériel et la configuration des équipements pour assurer une connectivité fluide et sécurisée.</p>
+                </div>
+                
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-green-600 dark:text-green-400 text-3xl mb-4">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Infrastructure réseau</h3>
+                    <p class="font-lato text-sm leading-relaxed">Création d'une infrastructure réseau robuste avec redondance et sécurité, optimisée pour le support d'applications critiques et le télétravail.</p>
+                </div>
+                
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-purple-600 dark:text-purple-400 text-3xl mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Visioconférence</h3>
+                    <p class="font-lato text-sm leading-relaxed">Déploiement d'une solution de visioconférence (Zoom, Teams) intégrée au matériel existant, avec formation des employés pour maximiser l'adoption.</p>
+                </div>
+                
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-red-600 dark:text-red-400 text-3xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Monitoring PRTG</h3>
+                    <p class="font-lato text-sm leading-relaxed">Mise en œuvre de PRTG Network Monitor pour surveiller l'infrastructure réseau, détecter des anomalies et optimiser la bande passante.</p>
+                </div>
+                
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-indigo-600 dark:text-indigo-400 text-3xl mb-4">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Administration Windows</h3>
+                    <p class="font-lato text-sm leading-relaxed">Administration de systèmes Windows Server, gestion des utilisateurs et des permissions, mise en œuvre de politiques de sécurité et sauvegardes.</p>
+                </div>
+                
+                <div class="project-card bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
+                    <div class="text-orange-600 dark:text-orange-400 text-3xl mb-4">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3 class="font-montserrat font-semibold text-xl mb-3">Installation VSAT/STARLINK</h3>
+                    <p class="font-lato text-sm leading-relaxed">Installation de solutions de communication par satellite (VSAT, STARLINK) pour améliorer l'accès Internet dans des zones éloignées.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-montserrat font-bold text-3xl md:text-4xl mb-8">
+                Contactez-moi
+            </h2>
+            <p class="font-lato text-lg mb-12">
+                Pour toute question ou collaboration, n'hésitez pas à me contacter :
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12 max-w-6xl mx-auto">
+                <a href="mailto:lukoomwindabobz@gmail.com" class="flex flex-col items-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-shadow min-h-[140px]">
+                    <i class="fas fa-envelope text-3xl text-red-500 mb-3"></i>
+                    <span class="font-medium text-center mb-2">Email</span>
+                    <span class="text-xs text-gray-600 dark:text-gray-400 text-center break-all">franckmwindatech0511@gmail.com</span>
+                </a>
+                
+                <a href="tel:+243972436352" class="flex flex-col items-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-shadow min-h-[140px]">
+                    <i class="fas fa-phone text-3xl text-green-500 mb-3"></i>
+                    <span class="font-medium text-center mb-2">Téléphone</span>
+                    <span class="text-xs text-gray-600 dark:text-gray-400 text-center">+243 972436352</span>
+                </a>
+        
+                <a href="#" class="flex flex-col items-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-shadow min-h-[140px]">
+                    <i class="fab fa-linkedin text-3xl text-blue-600 mb-3"></i>
+                    <span class="font-medium text-center mb-2">LinkedIn</span>
+                    <span class="text-xs text-gray-600 dark:text-gray-400 text-center">LUKOO MWINDA FRANCK</span>
+                </a>
+                
+                <a href="#" class="flex flex-col items-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-shadow min-h-[140px]">
+                    <i class="fab fa-github text-3xl text-gray-800 dark:text-gray-300 mb-3"></i>
+                    <span class="font-medium text-center mb-2">Github</span>
+                    <span class="text-xs text-gray-600 dark:text-gray-400 text-center">SHELBY-BOB</span>
+                </a>
+                
+                <a href="#" class="flex flex-col items-center p-8 bg-white dark:bg-gray-700 rounded-lg shadow-lg hover:shadow-xl transition-shadow min-h-[140px] lg:col-span-3 xl:col-span-1">
+                    <i class="fab fa-discord text-3xl text-purple-600 mb-3"></i>
+                    <span class="font-medium text-center mb-2">Discord</span>
+                    <span class="text-xs text-gray-600 dark:text-gray-400 text-center">FMTech</span>
+                </a>
+            </div>
+            
+            <button onclick="openContactModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                <i class="fas fa-comments mr-2"></i>Ouvrir le dialogue
+            </button>
+        </div>
+    </section>
+
+    <!-- Modal photo de profil -->
+    <div id="photoModal" class="fixed inset-0 bg-black/50 contact-modal flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full mx-4 animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-montserrat font-bold text-xl">Ajouter une photo de profil</h3>
+                <button onclick="closePhotoModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Option 1: Télécharger un fichier -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">
+                        <i class="fas fa-upload mr-2"></i>Télécharger une photo
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-gray-700 dark:file:text-gray-300">
+                </div>
+                
+                <!-- Option 2: URL d'image -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">
+                        <i class="fas fa-link mr-2"></i>Ou coller une URL d'image
+                    </label>
+                    <input type="url" id="photoUrl" placeholder="https://exemple.com/photo.jpg" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <!-- Aperçu -->
+                <div id="photoPreview" class="hidden">
+                    <label class="block text-sm font-medium mb-2">Aperçu :</label>
+                    <div class="flex justify-center">
+                        <img id="previewImage" src="" alt="Aperçu" class="w-32 h-32 object-cover rounded-full border-4 border-gray-200 dark:border-gray-600">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex space-x-3">
+                <button onclick="closePhotoModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded transition-colors">
+                    Annuler
+                </button>
+                <button onclick="applyProfilePhoto()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded transition-colors">
+                    <i class="fas fa-check mr-2"></i>Appliquer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de contact -->
+    <div id="contactModal" class="fixed inset-0 bg-black/50 contact-modal flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full mx-4 animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-montserrat font-bold text-xl">Contactez-moi</h3>
+                <button onclick="closeContactModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-envelope text-red-500"></i>
+                    <div>
+                        <div class="font-medium">Email principal</div>
+                        <a href="mailto:lukoomwindabobz@gmail.com" class="text-blue-600 hover:underline text-sm">lukoomwindabobz@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-envelope text-red-500"></i>
+                    <div>
+                        <div class="font-medium">Email secondaire</div>
+                        <a href="mailto:lukoomwinda0511@gmail.com" class="text-blue-600 hover:underline text-sm">lukoomwinda0511@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-phone text-green-500"></i>
+                    <div>
+                        <div class="font-medium">Téléphones</div>
+                        <div class="text-sm">
+                            <a href="tel:+243972436352" class="text-blue-600 hover:underline block">+243 972436352</a>
+                            <a href="tel:+25761564578" class="text-blue-600 hover:underline block">+257 61564578</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <i class="fab fa-linkedin text-blue-600"></i>
+                    <div>
+                        <div class="font-medium">LinkedIn</div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">LUKOO MWINDA FRANCK</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <i class="fab fa-discord text-purple-600"></i>
+                    <div>
+                        <div class="font-medium">Discord</div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">FMTech</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex space-x-3">
+                <a href="mailto:lukoomwindabobz@gmail.com" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded text-center transition-colors">
+                    <i class="fas fa-envelope mr-2"></i>Envoyer un email
+                </a>
+                <a href="tel:+243972436352" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded text-center transition-colors">
+                    <i class="fas fa-phone mr-2"></i>Appeler
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="font-lato">&copy; 2024 Lukoo Mwinda Franck. Tous droits réservés.</p>
+            <p class="text-gray-400 mt-2">Administrateur Réseau et Système - Passionné par les nouvelles technologies</p>
+        </div>
+    </footer>
+
+    <script>
+        // Support du mode sombre
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Gestion du menu hamburger
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Animation du hamburger
+            const spans = this.querySelectorAll('span');
+            spans.forEach(span => span.classList.toggle('active'));
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                const spans = menuToggle.querySelectorAll('span');
+                spans.forEach(span => span.classList.remove('active'));
+            });
+        });
+
+        // Fermer le menu si on clique en dehors
+        document.addEventListener('click', function(event) {
+            if (!menuToggle.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+                const spans = menuToggle.querySelectorAll('span');
+                spans.forEach(span => span.classList.remove('active'));
+            }
+        });
+
+        // Smooth scrolling pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation des barres de compétences au scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.5s';
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-slide-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal de contact
+        function openContactModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            // Fermer le menu si ouvert
+            mobileMenu.classList.add('hidden');
+            const spans = menuToggle.querySelectorAll('span');
+            spans.forEach(span => span.classList.remove('active'));
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermer le modal en cliquant en dehors
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // Animation des cartes projet au hover
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect léger pour l'en-tête
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('#accueil');
+            const speed = scrolled * 0.2;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Gestion de la photo de profil
+        let currentPhotoSrc = '';
+
+        function openPhotoModal() {
+            document.getElementById('photoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            // Reset des champs
+            document.getElementById('photoUpload').value = '';
+            document.getElementById('photoUrl').value = '';
+            document.getElementById('photoPreview').classList.add('hidden');
+        }
+
+        // Fermer le modal photo en cliquant en dehors
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePhotoModal();
+            }
+        });
+
+        // Gestion de l'upload de fichier
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Vérifier que c'est une image
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        showPhotoPreview(e.target.result);
+                        currentPhotoSrc = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                    // Clear URL field
+                    document.getElementById('photoUrl').value = '';
+                } else {
+                    showMessage('Veuillez sélectionner un fichier image valide.', 'error');
+                }
+            }
+        });
+
+        // Gestion de l'URL d'image avec validation améliorée
+        let validationTimeout;
+        document.getElementById('photoUrl').addEventListener('input', function(e) {
+            const url = e.target.value.trim();
+            
+            // Annuler la validation précédente
+            if (validationTimeout) {
+                clearTimeout(validationTimeout);
+            }
+            
+            if (url) {
+                // Attendre 500ms après la dernière saisie avant de valider
+                validationTimeout = setTimeout(() => {
+                    validateImageUrl(url).then(result => {
+                        if (result.valid) {
+                            showPhotoPreview(url);
+                            currentPhotoSrc = url;
+                            // Clear file input
+                            document.getElementById('photoUpload').value = '';
+                            showMessage(`Image valide (${result.size})`, 'success');
+                        } else {
+                            document.getElementById('photoPreview').classList.add('hidden');
+                            currentPhotoSrc = '';
+                            showMessage(`Erreur: ${result.error}`, 'error');
+                        }
+                    });
+                }, 500);
+            } else {
+                document.getElementById('photoPreview').classList.add('hidden');
+                currentPhotoSrc = '';
+            }
+        });
+
+        function showPhotoPreview(src) {
+            const previewImage = document.getElementById('previewImage');
+            const photoPreview = document.getElementById('photoPreview');
+            
+            previewImage.src = src;
+            photoPreview.classList.remove('hidden');
+        }
+
+        function validateImageUrl(url) {
+            return new Promise((resolve) => {
+                // Vérifications préliminaires
+                if (!url || typeof url !== 'string') {
+                    resolve({ valid: false, error: 'URL vide ou invalide' });
+                    return;
+                }
+
+                // Vérifier le protocole
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    resolve({ valid: false, error: 'Utilisez http:// ou https://' });
+                    return;
+                }
+
+                // Vérifier l'extension (optionnel mais recommandé)
+                const imageExtensions = /\.(jpg|jpeg|png|gif|bmp|svg|webp)(\?.*)?$/i;
+                if (!imageExtensions.test(url)) {
+                    // Continuer quand même car certaines URLs d'images n'ont pas d'extension visible
+                }
+
+                const img = new Image();
+                const timeout = setTimeout(() => {
+                    resolve({ valid: false, error: 'Timeout - Image trop lente à charger' });
+                }, 8000);
+
+                img.onload = () => {
+                    clearTimeout(timeout);
+                    resolve({ 
+                        valid: true, 
+                        width: img.naturalWidth, 
+                        height: img.naturalHeight,
+                        size: `${img.naturalWidth}x${img.naturalHeight}`
+                    });
+                };
+
+                img.onerror = () => {
+                    clearTimeout(timeout);
+                    resolve({ valid: false, error: 'Image non trouvée ou inaccessible' });
+                };
+
+                // Ajouter un attribut crossorigin pour éviter les problèmes CORS quand possible
+                img.crossOrigin = 'anonymous';
+                img.src = url;
+            });
+        }
+
+        function applyProfilePhoto() {
+            if (currentPhotoSrc) {
+                const profileImage = document.getElementById('profileImage');
+                const profilePlaceholder = document.getElementById('profilePlaceholder');
+                
+                profileImage.src = currentPhotoSrc;
+                profileImage.classList.remove('hidden');
+                profilePlaceholder.classList.add('hidden');
+                
+                closePhotoModal();
+                showMessage('Photo de profil mise à jour avec succès !', 'success');
+            } else {
+                showMessage('Veuillez sélectionner une photo avant d\'appliquer.', 'error');
+            }
+        }
+
+        function showMessage(text, type = 'info') {
+            // Créer une notification temporaire
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-60 p-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full`;
+            
+            if (type === 'success') {
+                notification.className += ' bg-green-500 text-white';
+                notification.innerHTML = `<i class="fas fa-check-circle mr-2"></i>${text}`;
+            } else if (type === 'error') {
+                notification.className += ' bg-red-500 text-white';
+                notification.innerHTML = `<i class="fas fa-exclamation-circle mr-2"></i>${text}`;
+            } else {
+                notification.className += ' bg-blue-500 text-white';
+                notification.innerHTML = `<i class="fas fa-info-circle mr-2"></i>${text}`;
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Animer l'entrée
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
